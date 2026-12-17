@@ -1,0 +1,3 @@
+date_applied,company,role,url,source,ats,location_eligibility,contract_type,salary_shown,resume_file,status,status_date,contact_name,contact_url,outreach_status,followup_date,notes
+2026-01-05,Example Corp (EXAMPLE ROW),Senior Backend Engineer,https://jobs.example.com/example-corp/123,Himalayas,Ashby,Remote - LATAM,Contractor,USD 5000-6000/month,resume/tailored/example_corp.pdf,applied,2026-01-05,,,,2026-01-12,EXAMPLE ROW - delete before use
+2026-01-06,Sample Ltd (EXAMPLE ROW),Full Stack Developer,https://www.linkedin.com/jobs/view/0000000000,LinkedIn,Greenhouse,Remote - Worldwide,Full-time,,resume/tailored/sample_ltd.pdf,skipped,2026-01-06,,,,,"EXAMPLE ROW - skipped: requires 8+ years; delete before use"

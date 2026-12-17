@@ -1,0 +1,97 @@
+# candidate-profile.example.yaml
+# Copy to candidate-profile.yaml and fill with YOUR real data.
+# Never put passwords, tokens or ID numbers here.
+
+identity:
+  full_name: "Alex Rivera"            # example
+  email: "alex.rivera@example.com"    # example
+  phone: ""                           # optional
+  linkedin_url: "https://www.linkedin.com/in/example"
+  github_url: "https://github.com/example"
+  portfolio_url: ""
+  city: "Example City"
+  country: "Example Country"
+  timezone: "America/Sao_Paulo"       # IANA timezone used for schedules and reports
+  native_language: "Portuguese"
+  languages:
+    - { name: "English", level: "C1 / Full professional" }
+    - { name: "Portuguese", level: "Native" }
+
+targets:
+  roles:                               # 3 searchable titles for the headline
+    - "Backend Engineer"
+    - "Full Stack Developer"
+    - "Software Engineer"
+  open_to_work_titles:                 # up to 5
+    - "Backend Engineer"
+    - "Full Stack Developer"
+    - "Software Engineer"
+    - "Python Developer"
+  seniority: ["mid", "senior"]
+  years_experience_total: 5
+  years_per_technology:
+    Python: 4
+    Django: 3
+    React: 2
+  core_stack: ["Python", "Django", "PostgreSQL", "React", "TypeScript", "AWS", "Docker"]
+  secondary_stack: ["Redis", "Celery", "GitHub Actions"]
+  stacks_to_avoid: ["PHP", ".NET"]     # mandatory main stack here = skip
+
+location_preferences:
+  remote_only: true
+  eligible_regions: ["Worldwide", "Anywhere", "LATAM", "Latin America", "South America", "Example Country"]
+  allow_onsite_hybrid_in_city: false
+  open_to_relocation: false
+  target_recruiter_regions: ["United States", "Canada", "Europe"]
+  min_timezone_overlap_hours: null
+
+contracts:
+  accepted_types: ["contractor", "full-time employee", "local employment contract"]
+  salary_expectation:
+    contractor_usd_month: 5000
+    employee_local_month: null
+  salary_floor_usd_month: 3500         # skip only if the posting shows less
+
+dealbreakers:
+  skip_recorded_video_steps: true
+  max_required_years: 7
+  excluded_companies: []
+  other: []
+
+resume:
+  master_resume_path: "resume/master_resume.pdf"
+  master_resume_editable_path: "resume/master_resume.docx"
+  local_language_resume_path: ""
+
+answers:                               # used to fill application forms, truthfully
+  currently_employed: false
+  availability: "immediately"
+  work_authorization_target_countries: "No US/EU work authorization; works remotely from home country"
+  english_level_answer: "Advanced (C1)"
+
+routines:
+  connections_daily: { enabled: true, count: 25, schedule: "0 11 * * 1-5" }
+  comments_daily:    { enabled: true, count: 3,  schedule: "30 10 * * 1-5", language: "English" }
+  job_search:        { enabled: true, schedule: "0 9,13,17 * * 1-5" }
+  interview_brief:   { enabled: true, schedule: "30 7 * * 1-5" }
+  weekly_funnel:     { enabled: true, schedule: "0 18 * * 0" }
+  hn_monthly:        { enabled: true, schedule: "0 10 3 * *" }
+
+sources:
+  remotive: true
+  remoteok: true
+  himalayas: true
+  jobicy: true
+  weworkremotely: true
+  regional_remote_boards: true
+  linkedin_jobs_guest: true
+  ats_web_search: true
+  target_company_watchlist: []
+  hacker_news_who_is_hiring: true
+  other: []
+
+automation:
+  auto_apply: false        # true = submit applications that pass every hard filter
+  auto_connect: false      # true = send the daily no-note recruiter invites
+  auto_comment: false      # true = publish comments that pass the humanizer check
+  allow_self_posts: false  # keep false unless you explicitly want posts
