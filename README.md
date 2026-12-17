@@ -11,6 +11,8 @@ It packages a complete workflow:
 - **Job search and applications**: multi-platform scan (remote aggregators, LinkedIn Jobs,
   direct ATS boards, target-company watchlist, Hacker News), hard filters, deduplication,
   tailored resumes and answers without invented facts.
+- **Tailored resume per job**: JD decomposition and requirement mapping, truth-only
+  rewriting, ATS-safe single-column layout, PDF export and a pre-submit checklist.
 - **Interview briefs**, a **weekly funnel report**, and the **monthly Hacker News** hiring threads.
 - **Post-application outreach and referral drafts**, with approval gates and anti-slop writing rules.
 
@@ -29,6 +31,7 @@ job-hunt-skill/
     linkedin-profile-guide.md               # 13-point ideal LinkedIn profile guide + audit checklist
     routines-playbook.md                    # 6 routines: schedules, steps, dedup, failure handling
     platforms-and-filters.md                # sources, search strategy, hard filters, dedup rules
+    tailored-resume-guide.md                # ideal tailored resume per job: JD mapping, ATS rules, export, checklist
     outreach-and-comments.md                # outreach/referral templates, comment rules, anti-slop, gates
   templates/
     candidate-profile.example.yaml          # profile config to fill in

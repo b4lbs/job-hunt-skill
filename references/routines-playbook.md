@@ -119,11 +119,14 @@ Goal: apply early to fresh, qualified openings. Applying within the first 24 hou
    original ATS page for location restrictions, years required and process steps.
 6. **Prepare**:
    - Tailored resume from the master resume: reorder and rephrase real experience to match
-     the posting. Never add skills or results the user does not have.
+     the posting. Never add skills or results the user does not have. Follow
+     `references/tailored-resume-guide.md` end to end (JD decomposition, requirement map,
+     section-by-section tailoring, export, pre-submit checklist).
    - Answers to common questions from `candidate-profile.yaml` (salary expectation,
      availability, work authorization, English level, current employment status).
    - ATS-friendly file: simple single-column PDF exported from Word or similar; avoid
-     design-tool exports that can break parsing.
+     design-tool exports that can break parsing. Verify text extraction with `pdftotext`
+     (see `references/tailored-resume-guide.md`, Step 4).
 7. **Submit** only if auto-apply is enabled and all filters pass; otherwise present the
    prepared application for approval. Save a confirmation screenshot when possible.
 8. **Log** every application and every skip with the reason.

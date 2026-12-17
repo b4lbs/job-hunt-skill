@@ -4,10 +4,11 @@ description: >-
   Run a structured remote job hunt with an AI assistant: optimized LinkedIn profile,
   daily recruiter connections without a note, daily relevant comments on recruiter posts,
   multi-platform job search and applications with hard filters and deduplication,
-  interview briefs, a weekly funnel report, monthly Hacker News hiring threads, and
-  post-application outreach drafts. Use when the user asks to search or apply for jobs,
+  tailored ATS-friendly resumes for each job, interview briefs, a weekly funnel report,
+  monthly Hacker News hiring threads, and post-application outreach drafts. Use when the user
+  asks to search or apply for jobs,
   improve their LinkedIn profile for recruiters, connect with recruiters, comment on
-  recruiter posts, prepare for an interview, draft outreach, or set up these routines.
+  recruiter posts, tailor a resume for a job, prepare for an interview, draft outreach, or set up these routines.
 ---
 
 # Job Hunt Autopilot
@@ -79,6 +80,7 @@ approved rules) goes through the user's approval first.
 | Improve / audit LinkedIn profile | `references/linkedin-profile-guide.md` |
 | Set up or run daily/weekly/monthly routines | `references/routines-playbook.md` |
 | Find jobs, decide if a job qualifies | `references/platforms-and-filters.md` |
+| Tailor a resume / CV for a specific job, make a resume ATS-friendly | `references/tailored-resume-guide.md` |
 | Comment on posts, write DMs, referral requests, follow-ups | `references/outreach-and-comments.md` |
 
 ## 4. Output style
