@@ -95,3 +95,8 @@ automation:
   auto_connect: false      # true = send the daily no-note recruiter invites
   auto_comment: false      # true = publish comments that pass the humanizer check
   allow_self_posts: false  # keep false unless you explicitly want posts
+
+browser:                               # how the assistant performs LinkedIn actions
+  driver: "none"                       # none (chat-only, you copy-paste) | playwright-mcp | chrome-cdp | native
+  pacing_seconds: [8, 20]              # random pause between invites, comments or messages
+  stop_on_warning: true                # stop the whole run on any LinkedIn warning, captcha or checkpoint

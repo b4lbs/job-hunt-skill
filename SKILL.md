@@ -82,6 +82,12 @@ approved rules) goes through the user's approval first.
 | Find jobs, decide if a job qualifies | `references/platforms-and-filters.md` |
 | Tailor a resume / CV for a specific job, make a resume ATS-friendly | `references/tailored-resume-guide.md` |
 | Comment on posts, write DMs, referral requests, follow-ups | `references/outreach-and-comments.md` |
+| Run LinkedIn connections, comments or approved messages in the browser | `references/linkedin-browser-execution.md` (plus the reference for that routine) |
+
+Browser actions use the `browser` settings in `candidate-profile.yaml`. If the user has no
+browser tool (for example the regular ChatGPT or Claude web app, or `browser.driver: "none"`),
+still run the full playbook in **chat-only mode**: audits, tailored resumes, drafts with
+scores, and numbered checklists so the user can copy-paste and click Send themselves.
 
 ## 4. Output style
 
