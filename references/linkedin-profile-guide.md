@@ -49,6 +49,10 @@ Before editing anything, read the user's current profile (read-only) and
   ```
 - Use international role names. A local-only title (e.g. "Systems Analyst") is rarely
   searched abroad.
+- **Accepted alternative (UnlockCareer):** use one positioning title followed by stack
+  groups, e.g. `Senior Backend Engineer | Python, Django | AWS, PostgreSQL`. In either
+  format, use a seniority word only if the user's experience supports it. Keep the
+  headline consistent with the resume's target title.
 
 ## 4. Location
 
@@ -90,6 +94,11 @@ Before editing anything, read the user's current profile (read-only) and
   Certifications: [only rare or hard ones]
   ```
 - Reuse the same role titles as the headline.
+- **Equivalent structure (UnlockCareer):** open with a positioning line covering years
+  of experience and domain. Group "Core stack:" by area (Backend, Frontend, Cloud and
+  DevOps, Testing). List 2 or 3 confirmed results under "Recent highlights:" and close
+  with one line on location, time zone overlap, remote experience and languages. Omit
+  first person if the user prefers.
 - If the work has no tools, use metrics (users, money, time saved, % improvement).
 - Keep only rare or difficult certifications here; skip short online courses.
 
@@ -98,6 +107,11 @@ Before editing anything, read the user's current profile (read-only) and
 - Use **searchable role titles** in English. For long, relevant roles where you truly did
   two jobs, a **dual title** is fine, e.g. `Backend Engineer / DevOps Engineer`, only when
   accurate.
+- Match the **official title** in the resume. Never upgrade it to match a "Senior"
+  headline. Add an accurate clarification in parentheses if needed.
+- If an entry is vague, bring over **confirmed technical details** from the resume,
+  such as design decisions, scale, reliability and testing. Skip unsupported details.
+- Remove bullets that repeat the same result.
 - About **5 bullets per role** (more only for many years; never twenty).
 - Each bullet = **what you did + which tools + impact/number**:
   ```
@@ -114,6 +128,10 @@ Before editing anything, read the user's current profile (read-only) and
 ## 8. Skills
 
 - Skills are the second strongest factor in recruiter search.
+- Look for confirmed skills in the resume, About and experience entries that are missing
+  from Skills. Skip skills a tool labels "likely used".
+- If removing a skill would sharpen the profile's focus, explain why and let the user
+  decide.
 - Fill the list (the webinar cites up to **50**; confirm the current limit).
 - Attach skills to each experience entry.
 - Pick the **5 "Top skills"** shown on the profile so your core stack is visible first.
@@ -131,6 +149,11 @@ Before editing anything, read the user's current profile (read-only) and
 - Use Featured to show portfolio, GitHub, projects, talks, articles, or strong
   recommendations.
 - Link small or unknown employers so recruiters understand the product.
+- Prefer a specific repository with a README explaining the problem over a GitHub
+  profile link.
+- Recommendations from managers or colleagues can support a claim. Check project
+  attribution in each draft request. Sending it is outreach and requires the user's OK.
+- If the user has ruled out posts, suggest comments or Featured items instead.
 
 ## 11. Network target
 
@@ -155,16 +178,22 @@ Audit (mark each item OK / fix):
 
 - [ ] Primary language English; secondary profile in native language
 - [ ] Professional photo; clean banner without job-seeking text; custom URL
-- [ ] Headline: 3 target roles + stack keywords, no company name, no slogans
+- [ ] Headline: 3 target roles or the alternative single title, plus stack keywords,
+      no company name or slogans
 - [ ] Location matches strategy (home city for remote from home; target country only for relocation)
 - [ ] Open to Work: Recruiters only, up to 5 roles aligned with resume
-- [ ] About: "Work experience with ..." + bullets with tools and impact
+- [ ] About: "Work experience with ..." + bullets with tools and impact, or the
+      equivalent structure in section 6
 - [ ] Experience: searchable titles, ~5 impact bullets each, stack named
 - [ ] Skills filled, core stack as Top skills, skills attached to experiences
 - [ ] Languages section filled with honest English level + native language
 - [ ] Featured shows portfolio/projects/recommendations
 - [ ] Connection count and plan toward 1,500+
 - [ ] Profile, resume and interview story are consistent
+- [ ] Each achievement belongs to the same correct employer as in the resume
+- [ ] No placeholders remain and the user has confirmed every metric
+- [ ] Role titles match the resume and current or past status matches confirmed dates
+- [ ] AI analyzer suggestions respect the user's earlier decisions
 
 Anti-slop rewrite rules for profile copy:
 
@@ -180,3 +209,29 @@ Anti-slop rewrite rules for profile copy:
 
 Deliver the audit as a table: section, current state, suggested change (draft text),
 reason (point number from this guide). Never change the live profile without the user's OK.
+
+## 14. Using AI profile analyzers and generators
+
+Analyzers such as UnlockCareer's LinkedIn Blueprint score sections and suggest rewrites.
+Generators can draft a full profile. Review both before using their suggestions.
+
+1. **Save the originals.** Save the analysis and generated profile as separate files
+   before editing so each suggestion can be checked later.
+2. **Check every suggestion** against the master resume, any general resume and the
+   user's confirmed facts. Verify employers, project attribution, metrics, titles,
+   dates and current employment.
+3. **Resolve placeholders** such as `[X]` with confirmed numbers only. If no number is
+   available, rewrite the bullet without it. Never estimate.
+4. **Trace new numbers.** If the live profile shows a number where a draft had a
+   placeholder, confirm its source with the user before reusing it.
+5. **Respect earlier decisions** on the custom URL, banner, posting schedule,
+   certifications to keep and companies to omit. Mark conflicting suggestions
+   "not applied, earlier decision" and skip proposing them again.
+6. **Reject assumptions** such as "likely used" skills, estimated metrics and inflated
+   titles.
+7. **Compare scores only after verifying the content.** A score is an indicator.
+8. **Deliver a decision table** with columns for suggestion, evidence, conflicts with
+   facts or decisions, recommendation and "needs user decision". Get the user's OK
+   before making any live profile change.
+9. **Export a fresh profile PDF** after approved changes and read it to verify the
+   edits. Tools may still display stale copies. Check the stored source as well.
