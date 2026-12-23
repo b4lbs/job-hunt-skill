@@ -13,6 +13,8 @@ It packages a complete workflow:
   tailored resumes and answers without invented facts.
 - **Tailored resume per job**: JD decomposition and requirement mapping, truth-only
   rewriting, ATS-safe single-column layout, PDF export and a pre-submit checklist.
+- **AI-generated resume and LinkedIn profile review** covers fact-checking, placeholder
+  checks and corrections across copies.
 - **Interview briefs**, a **weekly funnel report**, and the **monthly Hacker News** hiring threads.
 - **Post-application outreach and referral drafts**, with approval gates and anti-slop writing rules.
 

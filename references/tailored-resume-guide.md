@@ -29,6 +29,13 @@ years of use where known, education, certifications, languages. Mark anything un
 `[confirm]` and ask the user. Every tailored resume is a selection and rewrite of this file;
 the master itself is never sent to employers and never overwritten by a tailored copy.
 
+**General resume vs master resume.** Some users select one or two pages from the master
+to send when a job needs no tailoring. Record that general resume in
+`resume.general_resume_path`. Apply the same truth rules and record fixed choices such as
+city, cloud provider and English level wording in `resume.preferences`. When the user has
+chosen a general resume, start tailored copies from it and keep its layout and sections
+unless the user asks otherwise.
+
 ---
 
 ## Hard rule: truth only
@@ -45,6 +52,40 @@ the master itself is never sent to employers and never overwritten by a tailored
   or leave `[number]` and ask the user. Never estimate.
 - Adjacent skills may be framed honestly ("built REST APIs in FastAPI; quick to ramp on
   Django"), but only if the user can defend the sentence in an interview.
+
+---
+
+## AI resume and profile generators (UnlockCareer and similar)
+
+Use generated text for structure and wording. Treat every resume, summary, bullet, About
+and headline as a **draft** until checked against the master resume and facts the user
+confirmed in writing.
+
+- **Check attribution.** Verify the employer, project and period for each achievement.
+  A generator may credit the current or best-known employer by mistake.
+- **Check scope.** Remove unsupported details or ask about them, including access controls,
+  team sizes, tools, claims like "led" and seniority labels.
+- **Trace every metric.** Fill `[X]`, `[Y]`, `[number]` and `[confirm]` only with confirmed
+  facts. Never estimate, even if the tool suggests it. If a later draft supplies a missing
+  number, trace it to the user's confirmation before reuse. Record confirmed numbers in
+  `facts.confirmed_metrics`.
+- **Identify the active copies.** Find out which PDF, generated version or stored resume
+  recruiters receive and which source the tool reads. Correct the editable copy and the
+  stored source so the error does not recur. Regenerate read-only views when possible.
+- **Verify facts before comparing scores.** A higher score cannot confirm a claim.
+
+Never deliver, upload, submit or publish a file with placeholders. Search the exported
+text before delivery. For a PDF, check that extraction succeeds and the text is complete
+before running `grep`:
+
+```bash
+pdftotext out.pdf out.txt
+grep -nE '\[[A-Za-z ]+\]' out.txt
+```
+
+A `grep` exit code of 0 means a match, 1 means no match and 2 indicates an error.
+Review matches and list each unresolved placeholder by file, role and sentence. Mark the
+file **draft, not ready to send** while waiting for the user's answers.
 
 ---
 
@@ -128,8 +169,11 @@ Local-language equivalents when the resume is not in English (`Resumo`,
 `Habilidades Técnicas`, `Experiência Profissional`, `Formação`).
 
 **Dates**
-- One format everywhere: `MMM YYYY – MMM YYYY`, e.g. `Mar 2022 – Aug 2024`. Use `Present`
-  for current roles.
+- One format everywhere: `MMM YYYY – MMM YYYY`, e.g. `Mar 2022 – Aug 2024`.
+- **Current employment status:** Use `Present` only if the user confirms the role is
+  current. Generators may assume the latest role is still active. For a past role, use
+  the confirmed end date (`MMM YYYY`) and past-tense bullets. If the date is unknown,
+  keep the file as a draft and ask the user. Never guess the month.
 - Put dates on the same line as the role/employer or directly under it, consistently.
 - Do not hide gaps with altered dates. If asked, the user explains gaps.
 
@@ -156,6 +200,21 @@ Local-language equivalents when the resume is not in English (`Resumo`,
 ---
 
 ## Step 3: Section-by-section tailoring
+
+### Minimal-change tailoring (when the user approved a general resume layout)
+
+For an approved general resume, limit the changes in Step 3 unless the user asks otherwise:
+
+- Keep the layout, formatting, sections and roles. Do not add, remove or rewrite bullets.
+- Rewrite the **summary** for the JD using only facts in the general resume.
+- **Reorder** skill groups, skills within groups, technologies in each role's
+  "Technologies & Tools" line and bullets within each role to put JD priorities first.
+- Compare both texts. Each role must have the same bullets, including the same number
+  of occurrences of each bullet. Only the summary and ordering may differ.
+
+For each job, report what you emphasized and list **gaps** the resume cannot support.
+Avoid vague wording that hides gaps. Apply the same truth rules and recorded corrections
+to cover letters and free-text answers.
 
 ### 3.1 Header and target title
 
@@ -315,11 +374,21 @@ Run every item. If one fails, fix and re-run the whole list.
 - [ ] **Zero invented facts:** every employer, title, date, technology, metric, degree and
       certification is traceable to the master resume or a fact the user confirmed. Compare
       against the requirement map from Step 1.3.
+- [ ] **No placeholders:** search the exported PDF or DOCX text for `[X]`, `[Y]`,
+      `[number]`, `[confirm]` and other placeholders.
+- [ ] **Corrections applied:** summary, bullets, letters and answers reflect all relevant
+      entries in `candidate-profile.yaml` under `facts.corrections`.
+- [ ] **Attribution:** each achievement appears under the correct employer.
+- [ ] **Preferences:** city, cloud provider and English level wording match
+      `resume.preferences`, along with any other fixed choices.
+- [ ] **Employment status:** the user confirmed every role marked `Present` as current.
+- [ ] **Generator output reviewed:** check any AI-generated resume or profile text
+      against the master resume and the user's confirmed facts.
 - [ ] **Keyword coverage:** each must-have that is a Direct Match appears at least once, in the
       JD's wording; nice-to-haves that are true appear where natural. No keyword stuffing, no
       hidden text, no gap keywords.
 - [ ] **Relevance:** summary and first bullets speak to the JD's top 3 priorities; irrelevant
-      old bullets trimmed.
+      old bullets trimmed unless preserving an approved bullet set.
 - [ ] **Title honesty:** target title matches the role family and does not inflate seniority;
       official titles unchanged.
 - [ ] **Visual check:** open the PDF and page images. No orphan heading at the bottom of a
@@ -336,6 +405,21 @@ Run every item. If one fails, fix and re-run the whole list.
       profile and the answers filled in the application form.
 - [ ] **Approval gate:** submit only under the rules in `SKILL.md` (auto-apply enabled and all
       hard filters passed); otherwise present the resume and the prepared application to the user.
+
+### Correcting a fact everywhere
+
+When the user corrects an employer, achievement, date, metric or title:
+
+1. Search the master and general resumes, headers, summaries, skills, each role's bullets,
+   letters, free-text answers, LinkedIn About and Experience, files in `resume/tailored/`
+   and copies stored in external tools.
+2. Correct every copy you have permission to edit. List any you cannot change and why.
+3. When moving an achievement, verify it is **present in the new role** and **absent
+   from the old role**. A mention in the summary alone is insufficient.
+4. Keep previous versions in `previous/`. Re-export and check every file for delivery,
+   using `pdftotext` for PDFs.
+5. Record the correction in `candidate-profile.yaml` under `facts.corrections` for future
+   runs and tailored copies.
 
 ---
 

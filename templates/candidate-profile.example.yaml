@@ -62,6 +62,16 @@ resume:
   master_resume_path: "resume/master_resume.pdf"
   master_resume_editable_path: "resume/master_resume.docx"
   local_language_resume_path: ""
+  general_resume_path: ""              # optional resume to send without tailoring
+  preferences:                         # fixed choices for resume and profile text
+    city_shown: ""                     # e.g. "Example City"
+    cloud_provider: ""                 # e.g. "AWS"
+    english_level_wording: ""          # e.g. "Fluent"
+  current_employment_confirmed: null   # true = current, false = ended, null = ask
+
+facts:
+  corrections: []                      # e.g. "Project X belongs to Employer B (YYYY-MM-DD)"
+  confirmed_metrics: []                # e.g. "Employer A: 12 reports automated (YYYY-MM-DD)"
 
 answers:                               # used to fill application forms, truthfully
   currently_employed: false
