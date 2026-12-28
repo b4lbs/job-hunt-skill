@@ -15,21 +15,38 @@ Rules:
    manager or engineering manager, then founders at small startups.
 3. **Never ask for a call** in the first message.
 4. Tone: direct, polite, not pushy. No flattery, no "I hope this finds you well", no
-   follow-up pressure.
-5. **Open by saying you applied for the role and are very interested**, then add 1-2 short
-   lines on fit (real experience + stack).
-6. Length: LinkedIn connection notes max **300 characters**; DMs to existing connections
-   can be a bit longer but keep them short.
+   follow-up pressure. At most one small request per message.
+5. **Open by saying you applied for the role**, then add 1-2 short lines on fit (real
+   experience + stack, or one real story that matches the posting).
+6. Length: LinkedIn connection notes max **200 characters** on a free account, 300 with
+   Premium (`browser.linkedin_premium`). Free accounts get only a few notes per month, so save
+   them for the best jobs. Otherwise invite without a note and write after the person accepts.
+   DMs to existing connections can be a bit longer but keep them short.
 7. Language: the contact's local language when they are from the same country as the user;
    English for international contacts.
-8. One message per person. No second message unless the user asks for a follow-up draft.
-9. Run every draft through the anti-slop check (section 3).
+8. One person gets one conversation, in this order. Draft only the next step, and stop as soon
+   as they answer or show no interest:
+
+   | Message | When | Content |
+   |---|---|---|
+   | Invite note (optional) | first contact | concrete reference and who the user is; no request |
+   | First message | about a day after they accept | link to the role, one real proof, one small request |
+   | Follow-up 1 | about 4 days later | something new; with nothing new, do not write it |
+   | Follow-up 2 | about 10 days later | closes politely; it is the last one |
+
+9. Respect `facts.confidential`. For example, tell a security incident story without naming
+   the employer.
+10. Check every draft against section 4.
+
+To find the people, use public sources only: the posting, the company's team page and public
+profiles. Up to three per job: hiring or engineering manager, recruiter, one engineer on the
+team. Record name, role, profile link, job and draft in `logs/outreach-drafts/<date>.md`.
 
 ### Templates (English)
 
-Connection note (<= 300 chars):
+Connection note (<= 200 chars after filling it in):
 ```
-Hi [Name], I applied for the [Role] position at [Company] and I'm very interested in it. I have [X]+ years with [stack], including [one real, relevant result]. I'd be glad to connect.
+Hi [Name], I applied for the [Role] role at [Company]. I've worked [X] years with [stack], most recently [one real result]. Glad to connect.
 ```
 
 DM to an existing connection:
@@ -39,9 +56,9 @@ Hi [Name], thanks for connecting. I applied for the [Role] role at [Company] and
 
 ### Templates (Portuguese, for same-country contacts)
 
-Connection note (<= 300 chars):
+Connection note (<= 200 chars after filling it in):
 ```
-Oi [Nome], me candidatei à vaga de [Cargo] na [Empresa] e tenho muito interesse. Tenho [X]+ anos com [stack], incluindo [um resultado real e relevante]. Seria ótimo me conectar com você.
+Oi [Nome], me candidatei à vaga de [Cargo] na [Empresa]. Trabalho há [X] anos com [stack], e mais recentemente [um resultado real]. Bom me conectar com você.
 ```
 
 DM to an existing connection:
@@ -75,8 +92,26 @@ Hi [Name], just checking if you saw my note about the [Role] role at [Company]. 
   managers that relate to hiring or to the user's field.
 - React to something specific in the post: a detail, a question the author asked, a real
   experience that fits.
-- 2-4 sentences. No links, no "DM me", no self-promotion.
+- 2-4 sentences, one idea. No links, no "DM me", no self-promotion.
+- No salary, pay range or money, even when the post gives a range. Talk about the stack, the
+  work or the point the author made.
+- Keep interest in the job implicit. A useful comment brings people to the profile; asking for
+  the job in public reads as spam.
+- Do not overstate experience, and respect `facts.confidential`.
 - English for international posts.
+- If the text would fit another post on the same topic, rewrite it.
+
+Pick the type that fits the post:
+
+| Type | When |
+|---|---|
+| Experience | the user has done what the post describes |
+| Number | a confirmed metric supports the point |
+| Real question | the post skipped the hard part |
+| Missing case | the post is right but incomplete |
+| Disagreement | there is a real point of agreement to state first |
+| Correction | there is a factual error and the source is certain |
+| One line | one short, true sentence is enough |
 
 Good:
 ```
@@ -88,9 +123,10 @@ Bad (generic / AI-sounding):
 Great insights! 🚀 This is not just about hiring, it's about building connections. Thoughts?
 ```
 
-## 4. Anti-slop / humanizer rules
+## 4. Anti-slop writing rules
 
-Apply to every LinkedIn comment, reply, DM, connection note, and profile text.
+Apply to every LinkedIn comment, reply, DM, connection note, and profile text. The goal is text
+that is true, specific and sounds like the user.
 
 - No em dashes (—) or en dashes used as punctuation; use commas or periods.
 - No invisible or zero-width characters; straight quotes, normal ellipsis.
@@ -106,13 +142,14 @@ Apply to every LinkedIn comment, reply, DM, connection note, and profile text.
 - Be specific: names of tools, real numbers, real situations.
 
 Optional tooling: the MIT-licensed `li-human` scripts from
-`https://github.com/Jakeschincariol/linkedin-agent-skill` (`skills/li-human/`):
-1. `python3 humanize.py draft.txt -o clean.txt --report` cleans characters and typography and
-   lists structural tells; rewrite flagged tells by hand.
-2. `python3 detect.py draft.txt clean.txt` scores before/after. A common pass bar is an
-   overall score of 70+ with no check below 55.
-3. Show the user the text together with its score.
-These are local heuristics, not proof that a text is "undetectable".
+`https://github.com/Jakeschincariol/linkedin-agent-skill` (`skills/li-human/`).
+`python3 humanize.py draft.txt -o clean.txt --report` lists odd characters, clichés and
+structural tells line by line. Its word list is English, so check other languages by hand.
+
+Use it as a diagnosis, not as a gate. Do not require a minimum score or rewrite a good sentence
+to raise one: a number cannot tell whether the text is true, specific or in the user's voice.
+When the user asks for a diagnosis of their own text, list the findings and leave the text
+unchanged until they choose what to edit.
 
 ## 5. Safety and approval gates
 
@@ -121,8 +158,8 @@ These are local heuristics, not proof that a text is "undetectable".
 | Search, triage, prepare resumes and answers | Automatic |
 | Submit application | Only if `automation.auto_apply: true` and all hard filters pass |
 | Connection invite without note | Only if `automation.auto_connect: true` |
-| Comment on a post | Only if `automation.auto_comment: true` and humanizer passed |
-| DM, InMail, connection note, referral request, follow-up | Always draft, needs explicit OK |
+| Comment on a post | Only if `automation.auto_comment: true` and it follows sections 3 and 4 |
+| DM, InMail, connection note, referral request, follow-up, email reply | Always draft, needs explicit OK |
 | Public post or HN "Who wants to be hired?" entry | Always needs explicit OK; off unless enabled |
 | Profile edits | Propose drafts; user applies or approves |
 

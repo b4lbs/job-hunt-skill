@@ -160,8 +160,8 @@ Before editing anything, read the user's current profile (read-only) and
 - Aim for **1,500+ relevant connections**. The presenter says the tips work poorly below
   that.
 - Build it with **daily connection invites without a note** to recruiters in your target
-  regions (see `references/routines-playbook.md`, routine 1). Around 20 to 25 per day on
-  weekdays is enough; sending hundreds looks like a bot and can get the account restricted.
+  regions (see `references/routines-playbook.md`, routine 1). Up to 20 per day on weekdays is
+  enough; large batches look like a bot and can get the account restricted.
 - Connections from your home country also help: they bring foreign recruiters into your
   2nd and 3rd degree network.
 
@@ -204,8 +204,7 @@ Anti-slop rewrite rules for profile copy:
   "thrive in fast-paced environments".
 - No "not just X, it's Y" constructions, no rule-of-three filler, no emoji.
 - Prefer concrete verbs + tools + numbers.
-- Run the text through a humanizer check if available (see
-  `references/outreach-and-comments.md`).
+- Follow the writing rules in `references/outreach-and-comments.md`, section 4.
 
 Deliver the audit as a table: section, current state, suggested change (draft text),
 reason (point number from this guide). Never change the live profile without the user's OK.

@@ -47,6 +47,7 @@ location_preferences:
 
 contracts:
   accepted_types: ["contractor", "full-time employee", "local employment contract"]
+  hiring_scope: "any"                  # any | foreign_contractor_only (only companies abroad, paid as contractor)
   salary_expectation:
     contractor_usd_month: 5000
     employee_local_month: null
@@ -54,7 +55,10 @@ contracts:
 
 dealbreakers:
   skip_recorded_video_steps: true
-  max_required_years: 7
+  skip_coding_tests: false             # true = skip take-home and coding tests announced in the posting
+  skip_ai_interviews: false            # true = skip interviews conducted by an AI
+  skip_ai_training_gigs: true          # data labeling, "train our AI model" freelance work
+  max_required_years: 7                # highest requirement you accept: 7 keeps "7+ years", skips "8+"
   excluded_companies: []
   other: []
 
@@ -63,6 +67,7 @@ resume:
   master_resume_editable_path: "resume/master_resume.docx"
   local_language_resume_path: ""
   general_resume_path: ""              # optional resume to send without tailoring
+  recommendation_letter_path: ""       # optional PDF attached to applications when the form allows it
   preferences:                         # fixed choices for resume and profile text
     city_shown: ""                     # e.g. "Example City"
     cloud_provider: ""                 # e.g. "AWS"
@@ -72,6 +77,7 @@ resume:
 facts:
   corrections: []                      # e.g. "Project X belongs to Employer B (YYYY-MM-DD)"
   confirmed_metrics: []                # e.g. "Employer A: 12 reports automated (YYYY-MM-DD)"
+  confidential: []                     # e.g. "Do not name Employer A when telling the incident story"
 
 answers:                               # used to fill application forms, truthfully
   currently_employed: false
@@ -80,9 +86,9 @@ answers:                               # used to fill application forms, truthfu
   english_level_answer: "Advanced (C1)"
 
 routines:
-  connections_daily: { enabled: true, count: 25, schedule: "0 11 * * 1-5" }
+  connections_daily: { enabled: true, count: 20, weekly_cap: 100, schedule: "0 11 * * 1-5" }
   comments_daily:    { enabled: true, count: 3,  schedule: "30 10 * * 1-5", language: "English" }
-  job_search:        { enabled: true, schedule: "0 9,13,17 * * 1-5" }
+  job_search:        { enabled: true, schedule: "0 9 * * 1-5", followup_business_days: 3 }
   interview_brief:   { enabled: true, schedule: "30 7 * * 1-5" }
   weekly_funnel:     { enabled: true, schedule: "0 18 * * 0" }
   hn_monthly:        { enabled: true, schedule: "0 10 3 * *" }
@@ -93,6 +99,11 @@ sources:
   himalayas: true
   jobicy: true
   weworkremotely: true
+  working_nomads: true
+  getonboard: true
+  workable_search: true
+  wellfound: true
+  vc_portfolio_boards: []              # e.g. job board links of funds that invest in your region
   regional_remote_boards: true
   linkedin_jobs_guest: true
   ats_web_search: true
@@ -103,10 +114,13 @@ sources:
 automation:
   auto_apply: false        # true = submit applications that pass every hard filter
   auto_connect: false      # true = send the daily no-note recruiter invites
-  auto_comment: false      # true = publish comments that pass the humanizer check
+  auto_comment: false      # true = publish comments that follow the writing rules
   allow_self_posts: false  # keep false unless you explicitly want posts
+  approved_until: null     # e.g. "2026-03-31": after this date every flag above goes back to drafts
+  # LinkedIn does not allow tools that automate activity. auto_connect and auto_comment put the account at risk.
 
 browser:                               # how the assistant performs LinkedIn actions
   driver: "none"                       # none (chat-only, you copy-paste) | playwright-mcp | chrome-cdp | native
   pacing_seconds: [8, 20]              # random pause between invites, comments or messages
-  stop_on_warning: true                # stop the whole run on any LinkedIn warning, captcha or checkpoint
+  linkedin_premium: false              # connection notes: 200 characters without Premium, 300 with it
+  stop_on_warning: true                # stop the whole run on any LinkedIn warning, HTTP 429, captcha or checkpoint
