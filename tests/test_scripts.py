@@ -11,6 +11,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import experience  # noqa: E402
 import job_log  # noqa: E402
 import scan_runs  # noqa: E402
 import seen_jobs  # noqa: E402
@@ -150,6 +151,29 @@ class Runs(Files):
         self.add_run("b", "ok")
         self.assertEqual(run(scan_runs, "report", "--runs", self.runs, "--run", "r1", "--expected", "a,b")[0], 0)
         self.assertIn("2026-01-05T09:00:00", run(scan_runs, "last-ok", "--runs", self.runs, "--source", "a")[1])
+
+
+class Experience(unittest.TestCase):
+    def total(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = experience.main(list(args), today=dt.date(2026, 1, 15))
+        return code, out.getvalue()
+
+    def test_overlaps_count_once_and_gaps_are_shown(self):
+        code, out = self.total("A=2021-01:2021-12", "B=2021-12:2022-06", "C=2022-09:2022-09")
+        self.assertEqual(code, 0)
+        self.assertIn("gap: 2 months (2022-07 to 2022-08)", out)
+        self.assertIn("total: 1 year 7 months", out)
+
+    def test_claim_above_the_dates(self):
+        self.assertEqual(self.total("A=2022-01:present", "--claimed", "5")[0], 1)  # 4 years 1 month
+        self.assertEqual(self.total("A=2022-01:present", "--claimed", "4")[0], 0)
+
+    def test_bad_dates_are_refused(self):
+        for text in ("A=2022-13:2023-01", "A=2023-01:2022-01", "A=2022"):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.total(text)
 
 
 class Dates(unittest.TestCase):

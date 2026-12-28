@@ -2,6 +2,11 @@
 # Copy to candidate-profile.yaml and fill with YOUR real data.
 # Never put passwords, tokens or ID numbers here.
 
+setup:                                 # written by the setup interview
+  completed: false
+  completed_at: null
+  pending: []                          # e.g. "salary floor"; asked again when a task needs it
+
 identity:
   full_name: "Alex Rivera"            # example
   email: "alex.rivera@example.com"    # example
