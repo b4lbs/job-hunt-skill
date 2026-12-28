@@ -136,7 +136,7 @@ Keep the map in the run folder next to the tailored resume. It is the audit trai
   the title, a required certification or license, a required degree the user does not have,
   required years far above the user's, or a stack listed in `targets.stacks_to_avoid`.
 - Nice-to-have gaps are normal and never a reason to skip.
-- When skipping, log the job with the reason in `logs/applied-log.md`. Do not write a resume
+- When skipping, log the job with the reason (`scripts/job_log.py add --status skipped`). Do not write a resume
   that hides the gap with vague wording.
 
 ---
@@ -366,6 +366,23 @@ the application log row.
 
 ---
 
+### Recommendation letter (optional)
+
+If `resume.recommendation_letter_path` is set, the user wants the letter used:
+
+- Upload it in its own field ("Cover letter", "Additional documents", "Other") when there is one.
+- With a single upload field, create a second PDF with the resume first and the letter after
+  it, named `..._withLetter.pdf`, and check the text extraction again:
+  ```bash
+  pdfunite Alex_Rivera_ExampleCorp_Backend_Engineer.pdf letter.pdf \
+    Alex_Rivera_ExampleCorp_Backend_Engineer_withLetter.pdf
+  ```
+- Send the resume alone when the posting asks for only a resume or sets a page limit.
+- The letter has the author's name and contact details. Ask the user once whether the author
+  agreed to have it sent to employers, and never put it in a public place.
+
+---
+
 ## Step 5: Pre-submit verification checklist
 
 Run every item. If one fails, fix and re-run the whole list.
@@ -432,4 +449,4 @@ When the user corrects an employer, achievement, date, metric or title:
 5. Tailor header, summary, skills, experience bullets, optional sections; match language.
 6. Export to PDF with a stable pipeline.
 7. Verify extraction, facts, keywords, visuals, file and consistency.
-8. Log the tailored file with the application or the prepared draft.
+8. Submit or present it, wait for the confirmation, then log it with the file name.

@@ -3,13 +3,14 @@
 Operational guide for the recurring routines. Times are **suggestions in the user's local
 time**; shift them so the LinkedIn routines land near the morning in the target regions
 (for example, a morning in UTC-3 is early morning on the US East Coast and midday in Europe).
-Each routine can be turned on or off in `candidate-profile.yaml` > `routines`.
+Each routine can be turned on or off in `candidate-profile.yaml` > `routines`. The numbers here
+are defaults; the values in the profile win.
 
 | # | Routine | Suggested schedule | Cron (local time) |
 |---|---|---|---|
-| 1 | 25 LinkedIn connections to recruiters, no note | Mon-Fri 11:00 | `0 11 * * 1-5` |
+| 1 | 20 LinkedIn connections to recruiters, no note | Mon-Fri 11:00 | `0 11 * * 1-5` |
 | 2 | 3 comments on recruiter / hiring manager posts | Mon-Fri 10:30 | `30 10 * * 1-5` |
-| 3 | Job search and applications | Mon-Fri 09:00, 13:00, 17:00 | `0 9,13,17 * * 1-5` |
+| 3 | Job search and applications | Mon-Fri 09:00 | `0 9 * * 1-5` |
 | 4 | Daily interview brief | Mon-Fri 07:30 | `30 7 * * 1-5` |
 | 5 | Weekly application funnel report | Sunday 18:00 | `0 18 * * 0` |
 | 6 | Monthly Hacker News hiring threads | 3rd of each month, 10:00 | `0 10 3 * *` |
@@ -24,9 +25,14 @@ General rules for every run:
 
 ---
 
-## 1. 25 daily LinkedIn connections without a note
+## 1. Daily LinkedIn connections without a note (default 20)
 
 Goal: grow toward 1,500+ relevant connections and be reachable by recruiters without InMail.
+
+LinkedIn does not publish a safe number. It restricts accounts that send many invites in a
+short time or whose invites are often ignored, so a small, relevant batch beats a large one.
+Some batches hit HTTP 429 before reaching 20. Treat `count` as a ceiling, not a goal, and lower
+it if that happens.
 
 **Who to invite**
 - Tech recruiters, talent acquisition, sourcers, technical recruiters.
@@ -38,25 +44,29 @@ Goal: grow toward 1,500+ relevant connections and be reachable by recruiters wit
   `<region> hiring <role>` to find recruiters who hire in your region, then invite them.
 - After the network grows, specialize: filter by **Current company** = companies that hire
   remotely in your region or sponsor visas.
+- Confirm the person's current job is recruiting or talent acquisition. Skip support, sales
+  and engineering profiles that only mention hiring.
 - Optional weekly variant: one day per week, invite founders, CTOs and hiring managers of
   startups, preferring those marked "actively hiring".
 
 **Steps**
 1. Load `logs/connections-log.csv` and any skip list.
-2. Collect candidates from search, more than 25 so there is room to skip.
+2. Collect more candidates than the daily count so there is room to skip. Write them down as
+   a list before starting, so a stray click does not add someone unplanned.
 3. For **each** candidate, verify directly on LinkedIn before inviting:
    - Sent invitations page (`linkedin.com/mynetwork/invitation-manager/sent/`): skip if pending.
    - Profile shows "Pending", "1st" (already connected), "Follow" only, or a message button
      without Connect: skip.
    - Profile is in the skip list or already in the log: skip.
 4. Send **Connect > Send without a note**. Never add a note in this routine.
-5. Stop at 25 successful invites. Do not exceed the configured daily cap.
+5. Stop at `routines.connections_daily.count`, or earlier if the invites sent this week reach
+   `weekly_cap`. Then compare the sent invitations page with the number you counted.
 6. Log each invite: `date,name,headline,company,profile_url,region,status=pending`.
 7. On later runs, update `status` to `accepted` when the person appears in connections.
 
 **Failure handling**
-- LinkedIn shows a weekly invitation limit, captcha, or restriction warning: stop, log it,
-  tell the user. Do not retry in a loop.
+- LinkedIn shows HTTP 429, a weekly invitation limit, captcha, or restriction warning: stop at
+  the first one, log how many invites went out, tell the user. Do not retry the same day.
 - Search returns too few recruiters: widen to neighboring regions or related titles, and
   report the shortfall instead of inviting unrelated people.
 - Logs lost or incomplete: rely on the live sent-invitations page and connections list.
@@ -76,7 +86,9 @@ Goal: be visible to recruiters through thoughtful comments, in English for inter
   practical point, or a specific question.
 - English for international posts; the author's language if the post targets your country.
 - Never generic ("Great post!", "Thanks for sharing!"), never salesy, never "DM me".
-- Pass the anti-slop / humanizer check in `references/outreach-and-comments.md`.
+- No salary, pay range or money, even when the post shows a range.
+- Show interest through the content, not by asking for the job.
+- Follow the writing rules in `references/outreach-and-comments.md`, sections 3 and 4.
 
 **Dedup**
 - Check `logs/comments-log.md`.
@@ -86,9 +98,9 @@ Goal: be visible to recruiters through thoughtful comments, in English for inter
 **Steps**
 1. Collect candidate posts; filter by author type, recency and relevance.
 2. Dedup as above.
-3. Draft 3 comments; run the humanizer check; fix until it passes.
-4. If `automation.auto_comment: true`, publish; otherwise show drafts + scores for approval.
-5. Log: date, author, author role, post URL, comment text, humanizer score.
+3. Draft 3 comments and check each one against the writing rules. Fix what breaks a rule.
+4. If `automation.auto_comment: true`, publish; otherwise show the drafts for approval.
+5. Log: date, author, author role, post URL, comment text.
 
 **Posts:** do not publish posts on the user's behalf unless
 `automation.allow_self_posts: true` was explicitly set by the user.
@@ -96,27 +108,38 @@ Goal: be visible to recruiters through thoughtful comments, in English for inter
 **Failure handling:** if fewer than 3 good posts exist, comment on fewer and say so; never
 pad with generic comments.
 
-## 3. Job search and applications (3x per weekday)
+## 3. Job search and applications (once per weekday)
 
-Goal: apply early to fresh, qualified openings. Applying within the first 24 hours matters.
+Goal: apply early to fresh, qualified openings. Applying within the first 24 hours matters, and
+one complete run per weekday covers that window. On Mondays, look back 72 h. Add runs in the
+profile only if the user wants to be among the first applicants.
+
+Quality beats volume. Prefer the company's own site or ATS with a tailored resume. Use
+one-click applications only when there is no other way and the match is strong.
 
 **Steps**
-1. **Scan** every enabled platform in `candidate-profile.yaml` (see
-   `references/platforms-and-filters.md`). Prefer postings from the last 24-72 h.
+1. **Scan** every enabled source in `candidate-profile.yaml` (see
+   `references/platforms-and-filters.md`). Prefer postings from the last 24-72 h. Record each
+   one with `scan_runs.py add`, including the ones that failed.
 2. **Normalize** results: company, title, URL, source, posted date, location/eligibility,
-   contract type, salary if shown, ATS.
-3. **Deduplicate**:
-   - Same company + same title (case-insensitive) already in `applications-log.csv` or
-     `applied-log.md`: skip.
+   contract type, salary if shown, ATS. Keep two separate facts: `source` is where the job was
+   found, `ats` is where the application is sent. Without both, the weekly report cannot say
+   which source works.
+3. **Deduplicate** with `seen_jobs.py filter`, which returns new jobs plus earlier ones that
+   never got a final decision. Right before applying, run `job_log.py check`. The rules:
+   - Same company + same title already in `applications-log.csv`: skip.
    - Same URL or same ATS job ID: skip.
    - Same job reposted by an aggregator or partner (e.g. a recruiting marketplace listing a
      company's role): treat as duplicate of the original.
-   - Compare against IDs seen in previous runs (`runs/`) to skip already triaged jobs.
+   - Similar title at the same company: possible duplicate. Compare the two descriptions.
+   - "Already seen" is not "already handled". A good job that nobody applied to must come back
+     in the next run until it is applied to, skipped or closed.
 4. **Hard filters** (see platforms reference): eligibility/location, remote or accepted work
-   mode, seniority vs years of experience, required stack, language, salary floor if shown,
-   dealbreakers (e.g. recorded-video stages if configured to skip).
+   mode, contract type, seniority vs years of experience, required stack, language, salary
+   floor if shown, dealbreakers. Store the verdict with `seen_jobs.py verdict`.
 5. **Read the full posting** for survivors. Aggregator cards are not enough: check the
-   original ATS page for location restrictions, years required and process steps.
+   original ATS page for location restrictions, contract type, years required and process
+   steps. Resolve every caveat here, or leave the job for the user to decide.
 6. **Prepare**:
    - Tailored resume from the master resume: reorder and rephrase real experience to match
      the posting. Never add skills or results the user does not have. Follow
@@ -128,11 +151,18 @@ Goal: apply early to fresh, qualified openings. Applying within the first 24 hou
      design-tool exports that can break parsing. Verify text extraction with `pdftotext`
      (see `references/tailored-resume-guide.md`, Step 4).
 7. **Submit** only if auto-apply is enabled and all filters pass; otherwise present the
-   prepared application for approval. Save a confirmation screenshot when possible.
-8. **Log** every application and every skip with the reason.
-9. **Follow-up date**: set `followup_date` about 4-7 days after applying; follow-ups are drafts.
+   prepared application for approval. Hold it if the form asks for something the profile does
+   not answer, or answers in two different ways. Wait for the success screen or confirmation
+   email, and save a screenshot when possible.
+8. **Log** with `job_log.py add` every application (after the confirmation) and every job that
+   passed triage but was skipped, with the reason. `NO_GO` reasons are already in
+   `logs/seen-jobs.jsonl`.
+9. **Follow-up date**: 3 business days after applying by default (`followup_business_days`).
+   When it passes without an answer, draft one polite follow-up. One per application.
 10. After applying, optionally prepare outreach drafts to people at that company
     (`references/outreach-and-comments.md`). Drafts only.
+11. **Close the run**: `scan_runs.py report` for sources missing or failed, and
+    `seen_jobs.py pending` for good jobs still waiting. Report both.
 
 **Failure handling**
 - HTTP 429 / rate limits from job boards: back off, retry later with longer pauses, and
@@ -143,32 +173,38 @@ Goal: apply early to fresh, qualified openings. Applying within the first 24 hou
 
 ## 4. Daily interview brief (weekday mornings)
 
-1. Check the calendar for interviews in the next 48 h and the email inbox for interview
-   invites, scheduling links, assessments and recruiter replies.
+1. Check every connected calendar for interviews in the next 7 days, and the last 48 h of email
+   for interview invites, scheduling links, assessments and recruiter replies. Ignore personal
+   events.
 2. Update `applications-log.csv` statuses (reply, interview, rejected).
-3. For each upcoming interview, write a brief:
+3. For each interview with a person that has no file in `interview-briefs/` yet, write a
+   one-page brief there:
    - Company: product, customers, business model, recent news, tech stack.
    - Role: requirements from the posting, how the user's real experience maps to them.
    - Interviewer(s): public role and background, only from public sources.
    - Format and logistics: time in the user's timezone, link, duration, stages.
    - Likely questions + STAR story outlines built only from real experience.
    - Questions to ask the interviewer.
-4. If there is no interview, report replies or pending assessments only if relevant;
+   - Salary expectation from the profile. Never negotiate for the user.
+4. If a scheduling request has no answer, draft the reply. Do not send it.
+5. If there is no interview, report replies or pending assessments only if relevant;
    otherwise stay quiet.
 
 ## 5. Weekly application funnel report (Sunday evening)
 
 Compute from the logs for the last 7 days and cumulatively:
 
-- Applications submitted (by source/platform) and jobs skipped (top reasons).
+- Applications submitted (by `source` and by `ats`) and jobs skipped (top reasons).
 - Replies, recruiter screens, interviews, offers, rejections.
-- Conversion rates: reply per application, interview per application.
+- Conversion rates per source: reply per application, interview per application.
+- Good jobs still waiting for a decision (`seen_jobs.py pending`).
 - Connection invites sent, accepted, acceptance rate, total connections vs 1,500 target.
 - Comments posted, and any replies, reactions or profile views they generated (if visible).
 - Outreach drafts approved/sent and replies.
 - Suggested adjustments: sources that convert, filters that are too strict or too loose.
 
-Keep it short: a small table plus 3 observations.
+Keep it short: a small table plus 3 observations. Send it even after a weak week. If a number
+cannot be computed from the logs, say what is missing instead of estimating.
 
 ## 6. Monthly Hacker News hiring threads
 
@@ -181,7 +217,8 @@ On the 3rd of each month (threads are posted on the first weekday of the month):
    `https://hacker-news.firebaseio.com/v0/item/<id>.json`).
 3. Filter for REMOTE, your region eligibility (e.g. worldwide, your country, your
    continent), stack and seniority.
-4. Apply the same dedup and hard filters; prepare applications (often by email; drafts
-   until approved).
+4. Save the matches to `runs/hn/<YYYY-MM>.md` with the comment link and the application link,
+   so routine 3 can use them as targets. Apply the same dedup and hard filters; prepare
+   applications (often by email; drafts until approved).
 5. Optionally read **"Who wants to be hired?"** to see how others present themselves and
    draft the user's own entry. Posting it requires the user's explicit OK.
